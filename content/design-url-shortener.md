@@ -166,7 +166,7 @@ id = next value from a counter
 short_code = base62(id)
 
   1        -> "1"
-  125      -> "25"
+  125      -> "21"
   1e9      -> "15FTGg"
 ```
 
@@ -179,8 +179,9 @@ otherwise-unguessable document links.
 
 Two fixes worth naming:
 
-- **Multiply by a large odd number mod 62⁷** — a bijection, so still collision-free,
-  but the sequence appears scrambled. (Not cryptographic; it obscures rather than
+- **Multiply by a large number mod 62⁷** — a bijection as long as the
+  multiplier is coprime to 62 (odd, and not a multiple of 31), so still
+  collision-free, but the sequence appears scrambled. (Not cryptographic; it obscures rather than
   secures.)
 - **Feistel network / format-preserving encryption** on the counter — a keyed
   bijection, genuinely unguessable without the key. This is the correct answer.
@@ -308,7 +309,7 @@ earlier decision.
 >
 > *The assumption the design leans on hardest is the cache hit rate. It should be
 > very high given immutable data and Zipfian access, but if it were 70% the
-> database would see four times what I sized for — so I'd validate that early,
+> database would see six times what I sized for — so I'd validate that early,
 > and negative-cache 404s, because scanners walking the keyspace would otherwise
 > all become database queries."*
 

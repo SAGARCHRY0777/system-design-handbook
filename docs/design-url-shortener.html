@@ -154,7 +154,7 @@ the space fills.</p>
 short_code = base62(id)
 
   1        -&gt; &quot;1&quot;
-  125      -&gt; &quot;25&quot;
+  125      -&gt; &quot;21&quot;
   1e9      -&gt; &quot;15FTGg&quot;</code></pre><p><strong>No collisions, ever, by construction.</strong> No check needed.</p>
 <p>The caveat, and this is the interesting bit: <strong>codes are sequential and
 therefore enumerable.</strong> Anyone can walk <code>abc1</code>, <code>abc2</code>, … and scrape every link
@@ -162,8 +162,9 @@ in the system — a real privacy problem, since shortened URLs often contain
 otherwise-unguessable document links.</p>
 <p>Two fixes worth naming:</p>
 <ul>
-<li><strong>Multiply by a large odd number mod 62⁷</strong> — a bijection, so still collision-free,
-but the sequence appears scrambled. (Not cryptographic; it obscures rather than
+<li><strong>Multiply by a large number mod 62⁷</strong> — a bijection as long as the
+multiplier is coprime to 62 (odd, and not a multiple of 31), so still
+collision-free, but the sequence appears scrambled. (Not cryptographic; it obscures rather than
 secures.)</li>
 <li><strong>Feistel network / format-preserving encryption</strong> on the counter — a keyed
 bijection, genuinely unguessable without the key. This is the correct answer.</li>
@@ -237,7 +238,7 @@ data is immutable — there is no invalidation problem at all. 302 rather than
 301 so we keep control of the link and can disable it.</em></p>
 <p><em>The assumption the design leans on hardest is the cache hit rate. It should be
 very high given immutable data and Zipfian access, but if it were 70% the
-database would see four times what I sized for — so I&#39;d validate that early,
+database would see six times what I sized for — so I&#39;d validate that early,
 and negative-cache 404s, because scanners walking the keyspace would otherwise
 all become database queries.&quot;</em></p>
 </blockquote>

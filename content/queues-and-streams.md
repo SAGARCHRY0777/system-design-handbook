@@ -58,7 +58,9 @@ The distinction that matters most, and the one candidates blur.
 TASK QUEUE (SQS, RabbitMQ)
   producer -> [ job job job ] -> consumer   consumes and DELETES
   - message is removed once acked
-  - work is distributed; each job done once
+  - work is distributed; each job goes to one consumer at a time
+    (SQS standard is at-least-once, so a job can arrive twice; SQS FIFO
+    dedupes within a window)
   - no history, no replay
   - competing consumers scale trivially
 

@@ -95,6 +95,11 @@ but the cache becomes a hard dependency — if it is down, you are down.</p>
 race: two concurrent writers can leave the cache holding the older value
 permanently. Deleting means the next read repopulates from the source of
 truth. The worst case is an extra miss, not permanent corruption.</p>
+<p><strong>Delete is not airtight, though.</strong> A reader that fetched the old row just
+before the write can <code>set</code> it after the delete, leaving a stale value until
+the TTL expires. Keep TTLs short as the backstop, and close the race with
+leases (the miss hands one reader a token; a <code>set</code> with a stale token is
+refused) or versioned values (a <code>set</code> only wins with a higher version).</p>
 </blockquote>
 <p><strong>Write-back is the one to mention carefully.</strong> It is the fastest and the only
 one that can silently lose acknowledged writes when a cache node dies. Legitimate
