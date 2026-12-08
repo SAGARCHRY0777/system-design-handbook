@@ -205,7 +205,7 @@ flowchart TD
 ```
 
 > **Step 5 is the whole correctness story, and it is
-> [optimistic concurrency](design-ticketing.md#3--the-core-problem--no-double-booking),
+> [optimistic concurrency](design-ticketing.md#3-the-core-problem-no-double-booking),
 > not a lock.** A driver near three simultaneous requests must be offered to
 > exactly one. A conditional update on driver state is atomic in the database;
 > two requests race and one gets zero affected rows and moves on. **A Redis lock

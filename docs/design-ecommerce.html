@@ -183,7 +183,7 @@ that does not exist.</p>
 <h2 id="5-the-hard-part-never-oversell"><a class="anchor" href="#5-the-hard-part-never-oversell">#</a>5 · The hard part — never oversell</h2><p><strong>This is the whole question.</strong> Everything else is caching and CRUD.</p>
 <h3 id="the-reservation-model"><a class="anchor" href="#the-reservation-model">#</a>The reservation model</h3><p><strong>A sale is not one step.</strong> Modelling it as three is what makes payment failure
 and abandonment tractable — the same shape as
-<a href="design-ticketing.html#4--the-reservation-model">ticketing</a>.</p>
+<a href="design-ticketing.html#4-the-reservation-model">ticketing</a>.</p>
 <pre class="mermaid">stateDiagram-v2
     [*] --&gt; Available
     Available --&gt; Reserved: checkout begins (TTL 15 min)

@@ -191,7 +191,7 @@ flowchart TD
 
 **A sale is not one step.** Modelling it as three is what makes payment failure
 and abandonment tractable — the same shape as
-[ticketing](design-ticketing.md#4--the-reservation-model).
+[ticketing](design-ticketing.md#4-the-reservation-model).
 
 ```mermaid
 stateDiagram-v2

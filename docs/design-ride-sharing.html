@@ -183,7 +183,7 @@ would force the strict requirements of the second onto the volume of the first.<
       declined / timeout -&gt; release, offer to the next
 7. No candidates -&gt; widen the radius, retry, then give up honestly.</code></pre><blockquote>
 <p><strong>Step 5 is the whole correctness story, and it is
-<a href="design-ticketing.html#3--the-core-problem--no-double-booking">optimistic concurrency</a>,
+<a href="design-ticketing.html#3-the-core-problem-no-double-booking">optimistic concurrency</a>,
 not a lock.</strong> A driver near three simultaneous requests must be offered to
 exactly one. A conditional update on driver state is atomic in the database;
 two requests race and one gets zero affected rows and moves on. <strong>A Redis lock
