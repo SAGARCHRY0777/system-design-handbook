@@ -29,27 +29,31 @@ able to say before moving on.
 
 ---
 
-## Contents — 29 pages
+## Contents — 41 pages
 
 **Driving the round** — [the 45-minute framework](content/the-framework.md) ·
 [requirements & scope](content/requirements-and-scope.md) ·
-[estimation](content/estimation.md)
+[estimation](content/estimation.md) ·
+[API design](content/api-design.md)
 
 **Building blocks** — [load balancing](content/load-balancing.md) ·
 [caching](content/caching.md) ·
 [queues & streams](content/queues-and-streams.md) ·
 [CDN & object storage](content/cdn-and-storage.md) ·
 [rate limiting](content/rate-limiting.md) ·
-[search & typeahead](content/search.md)
+[search & typeahead](content/search.md) ·
+[networking](content/networking.md)
 
 **Data & storage** — [databases & indexes](content/databases.md) ·
 [sharding](content/sharding.md) ·
-[replication & consistency](content/replication-and-consistency.md)
+[replication & consistency](content/replication-and-consistency.md) ·
+[Postgres internals](content/postgres-internals.md)
 
 **Distributed systems** — [CAP & consistency models](content/cap-and-consistency.md) ·
 [idempotency & exactly-once](content/idempotency.md) ·
 [failure & resilience](content/failure-and-resilience.md) ·
-[observability](content/observability.md)
+[observability](content/observability.md) ·
+[architectural patterns](content/architecture-patterns.md)
 
 **Worked designs** — [URL shortener](content/design-url-shortener.md) ·
 [news feed](content/design-news-feed.md) ·
@@ -58,12 +62,20 @@ able to say before moving on.
 [ticket booking](content/design-ticketing.md) ·
 [notifications](content/design-notifications.md) ·
 [video platform](content/design-video-streaming.md) ·
-[file sync](content/design-file-sync.md)
+[file sync](content/design-file-sync.md) ·
+[collaborative editor](content/design-collaborative-editor.md) ·
+[e-commerce](content/design-ecommerce.md) ·
+[key-value store](content/design-key-value-store.md) ·
+[logging & monitoring](content/design-logging-monitoring.md) ·
+[ride sharing](content/design-ride-sharing.md) ·
+[low-level design](content/low-level-design.md)
 
 **Reference** — [numbers to know](content/numbers-to-know.md) ·
 [anti-patterns](content/anti-patterns.md) ·
 [the checklist](content/checklist.md) ·
-[question bank](content/question-bank.md)
+[question bank](content/question-bank.md) ·
+[trade-off catalogue](content/tradeoffs.md) ·
+[self-mock kit](content/mock-kit.md)
 
 ---
 
