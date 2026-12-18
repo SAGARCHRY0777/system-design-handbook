@@ -5,6 +5,13 @@ building blocks, and worked designs with the trade-offs stated out loud.
 
 **Read it here → [sagarchry0777.github.io/system-design-handbook](https://sagarchry0777.github.io/system-design-handbook/)**
 
+## At a glance
+
+- **Goal:** a repeatable way through the 45-minute system design round — a framework with a clock, the building blocks, and worked designs — for engineers preparing for that interview.
+- **Result:** 41 pages, 41 sims and 40 diagrams. CI steps through every sim in a headless browser and parses every diagram.
+- **Conclusion:** worth reading over catalogues of finished architectures because every choice is traced back to a requirement, which is the derivation the round scores. Limits: it prepares the round, not production depth (that is [system-design-lab](https://github.com/SAGARCHRY0777/system-design-lab)), and its few code snippets are illustrations that CI does not run.
+- **Status:** complete. Every section has its pages and no page is a draft; `npm run check` fails if a page is missing from the Contents list below or a count above goes stale.
+
 ---
 
 ## What this is
@@ -24,12 +31,12 @@ So this handbook is organised around the round rather than around the systems:
 | **Worked designs** | Full derivations — every choice traced to a requirement |
 | **Reference** | Numbers to know, a checklist, anti-patterns, question bank |
 
-Every page ends with a **stop condition**: the specific things you should be
-able to say before moving on.
+Every topic and design page ends with a **stop condition**: the specific things
+you should be able to say before moving on.
 
 ---
 
-## Contents — 41 pages
+## Contents
 
 **Driving the round** — [the 45-minute framework](content/the-framework.md) ·
 [requirements & scope](content/requirements-and-scope.md) ·
@@ -93,11 +100,15 @@ read is one you recognise; a design you derived is one you can defend.
 npm ci
 npm run build     # content/*.md -> docs/
 npm run serve     # preview at http://localhost:4282
+npm run check     # links, slugs, modules, README list and counts
+npm run check:diagrams  # parse every Mermaid block (needs a Chromium browser and network)
 ```
 
-`docs/` is committed so GitHub Pages serves it straight from `main` with no
-Pages-source configuration. CI fails the build if `docs/` has drifted from
-`content/`, so always commit the rebuilt output.
+CI publishes the site: on a push to `main` it runs the checks, rebuilds `docs/`
+and fails if it drifted from `content/`, and only then deploys `docs/` to GitHub
+Pages (Settings → Pages → Source: GitHub Actions). Always commit the rebuilt
+output. Pages marked `status: draft` are left out; preview them with
+`npm run build -- --drafts`, and do not commit that build.
 
 Adding a page means adding one markdown file to `content/` with frontmatter:
 
@@ -113,6 +124,8 @@ summary: One line, used for search results and meta description.
 ```
 
 Mermaid blocks render client-side and re-render on theme change.
+`npm run check:diagrams` parses each one with the exact Mermaid version the site
+imports, so a syntax error fails CI instead of shipping as an error box.
 
 ---
 
@@ -122,7 +135,8 @@ Mermaid blocks render client-side and re-render on theme change.
 |---|---|
 | [dsa-handbook](https://github.com/SAGARCHRY0777/dsa-handbook) | Coding — patterns, ladders, worked solutions in Python and Java |
 | [llm-handbook](https://github.com/SAGARCHRY0777/llm-handbook) | ML/LLM systems — RAG, evaluation, serving, agents |
-| [system-design-lab](https://github.com/SAGARCHRY0777/system-design-lab) | The depth reference behind the round — 141 pages, 21 sections, 403 diagrams, runnable implementations |
+| [system-design-lab](https://github.com/SAGARCHRY0777/system-design-lab) | The depth reference behind the round, with runnable implementations |
+| [git-handbook](https://github.com/SAGARCHRY0777/git-handbook) | Everyday tooling — Git, GitHub and GitLab, and how to get out of trouble |
 
 ---
 
